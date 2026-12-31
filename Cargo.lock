@@ -854,6 +854,7 @@ dependencies = [
  "cadcraft-geom",
  "cadcraft-io",
  "cadcraft-render",
+ "cadcraft-topology",
  "chrono",
  "craft-control",
  "craft-csv",
@@ -961,6 +962,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "cadcraft-topology"
+version = "0.22.1"
+dependencies = [
+ "serde",
+]
+
+[[package]]
 name = "cadcraft-ui-egui"
 version = "0.22.1"
 dependencies = [
@@ -972,6 +980,7 @@ dependencies = [
  "cadcraft-geom",
  "cadcraft-io",
  "cadcraft-render",
+ "cadcraft-topology",
  "chrono",
  "craft-automation",
  "craft-behavior",

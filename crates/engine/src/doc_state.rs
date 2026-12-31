@@ -107,6 +107,8 @@ pub struct DocState {
     /// match the layers, the Layers palette names this one. Kept with the open drawing only, never
     /// saved.
     pub restored_layer_state: Option<String>,
+    /// Per-drawing topology cleansing & build state (never saved).
+    pub topology: Option<crate::topology::TopologyDocState>,
     /// What [`Self::pick_doc`] last made for the active viewport.
     viewport_doc: ViewportDoc,
 }
@@ -178,6 +180,7 @@ impl DocState {
             zoom_on_open: false,
             first_frame_fits: Vec::new(),
             restored_layer_state: None,
+            topology: None,
             viewport_doc: ViewportDoc::default(),
         }
     }

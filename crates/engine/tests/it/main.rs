@@ -335,6 +335,7 @@ mod text_left_justify;
 mod text_style_creation;
 mod textstyle_cli;
 mod tolerance;
+mod topology_cleaning;
 mod transform_skipped;
 mod transparent;
 mod trim_closed_polyline;

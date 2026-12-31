@@ -130,6 +130,7 @@ pub const UI_COMMANDS: &[(&str, &str, &[&str], Option<&str>)] = &[
     ("ui.dialog.layers", "Layer Properties Manager", &["Window", "Layers"], None),
     ("ui.dialog.blocks", "Blocks", &["Window", "Blocks"], None),
     ("ui.dialog.qselect", "Quick Select...", &[], None),
+    ("ui.dialog.topology", "Topology Clean & Build...", &[], None),
     ("ui.dialog.parameters", "Parameters Manager", &["Window", "Parameters Manager"], None),
     ("ui.dialog.dsettings", "Drafting Settings...", &[], None),
     #[cfg(not(target_arch = "wasm32"))]
@@ -520,6 +521,11 @@ fn run_typed_dialog_command(app: &mut CadApp, id: &str, params: &Value) -> Optio
         }
         "dsettings" | "ds" | "se" if params.is_null() => {
             app.ui.dialog = Some("dsettings".into());
+            Ok(Value::Null)
+        }
+        "topoclean" | "tl_panel" | "tl_clean" | "ui.dialog.topology" if params.is_null() => {
+            crate::topologydlg::sync_layers(app);
+            app.ui.dialog = Some("topology".into());
             Ok(Value::Null)
         }
         // Typed or from a menu (no parameters): the Hatch and Gradient dialog (HPDLGMODE 1) and the

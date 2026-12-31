@@ -89,6 +89,7 @@ pub mod saveas;
 pub mod shortcut_menus;
 pub mod theme;
 pub mod title_bar;
+pub mod topologydlg;
 #[cfg(not(target_arch = "wasm32"))]
 pub mod updates_ui;
 pub mod viewcube;
@@ -387,6 +388,8 @@ pub struct CadApp {
     pub opening: opening::Opening,
     /// The Save As dialog's choices while it is open ([`saveas`]).
     pub saveas: Option<saveas::SaveAsState>,
+    /// Floating Topology Clean & Build dialog state ([`topologydlg`]).
+    pub topology_dlg: topologydlg::State,
     /// LISP files named at launch that wait for the drawings being read ([`Self::open_lisp_files_after_reads`]).
     launch_lisp: LaunchLisp,
     /// The blank drawing standing in for files being read at launch ([`Self::mark_stand_in`]).
@@ -579,6 +582,7 @@ impl CadApp {
             preview_generation: 0,
             opening: opening::Opening::default(),
             saveas: None,
+            topology_dlg: topologydlg::State::default(),
             launch_lisp: LaunchLisp::default(),
             stand_in: None,
             integrated_titlebar: false,

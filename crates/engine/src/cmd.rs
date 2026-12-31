@@ -63,6 +63,7 @@ mod text_contents;
 mod text_justify;
 mod textstyle_cli;
 mod tolerance;
+mod topology;
 mod trimextend;
 pub use trimextend::PREVIEW_MAX_PICKS as TRIM_PREVIEW_MAX_PICKS;
 mod txt2mtxt;
@@ -253,6 +254,7 @@ pub fn command_specs() -> &'static [CommandSpec] {
         v.extend(utility::specs());
         v.extend(table::specs());
         v.extend(tolerance::specs());
+        v.extend(topology::specs());
         v.extend(txt2mtxt::specs());
         v.extend(text_justify::specs());
         v.extend(text_contents::specs());

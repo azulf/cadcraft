@@ -1,0 +1,12 @@
+[package]
+name = "cadcraft-topology"
+description = "Pure-Rust 2D geometry cleansing, pre-validation diagnostics, planar topology builder, ATR/BPN presets, and SDO serializer"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[lints]
+workspace = true
+
+[dependencies]
+serde = { workspace = true }

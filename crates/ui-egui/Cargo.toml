@@ -16,6 +16,7 @@ craft-host = { workspace = true }
 craft-keymap = { workspace = true, features = ["egui"] }
 craft-theme = { workspace = true }
 cadcraft-geom = { workspace = true }
+cadcraft-topology = { workspace = true }
 cadcraft-color = { workspace = true }
 cadcraft-doc = { workspace = true }
 cadcraft-render = { workspace = true }
